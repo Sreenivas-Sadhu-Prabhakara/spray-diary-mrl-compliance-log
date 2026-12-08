@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Spray diary &amp; MRL compliance log app · PHI check per harvest lot · Open MSME</title>
+<meta name="description" content="Free offline Android spray diary for export growers, FPOs and packhouses: log every spray, get warned before a planned harvest falls inside a product's pre-harvest interval, check residues against the MRL, and share a buyer/GAP-ready report per lot. Data stays on the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Spray diary &amp; MRL compliance log app">
+<meta property="og:description" content="Every spray logged, every harvest checked against every PHI, residues against the MRL, and a report per lot for the buyer. No account, no cloud.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">Spray diary &amp; MRL log</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Agriculture · India + Philippines</div>
+      <h1>Spray diary &amp; MRL compliance log app</h1>
+      <p class="lede">Export and premium buyers reject a lot that comes without a spray diary proving each product, date, dose and pre-harvest interval. Most small growers keep that diary on paper, if at all &mdash; and find out a harvest was inside a PHI only when the residue test fails. This app keeps the diary on the phone and checks every harvest before it happens.</p>
+      <div class="who">
+        <span class="pill">Export-oriented growers, FPOs, packhouses</span>
+        <span class="pill reg">PHI from the product label</span>
+        <span class="pill reg">GLOBALG.A.P. / PhilGAP records</span>
+        <span class="pill reg">MRL: EU, Codex, FSSAI, buyer</span>
+        <span class="pill reg">APEDA export lots</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p><strong>Keeps your product list</strong> as the labels state it: trade name, active ingredient, the pre-harvest interval (PHI) in days, the registration number, and &mdash; if you enter them &mdash; the maximum dose, the most sprays per crop cycle, the minimum days between sprays, and the crops on the label.</p>
+        <p><strong>Logs every spray on a block</strong>: date, product, dose, litres of spray solution, target pest or disease, operator, equipment, weather. It works out how much product went on the block, exactly, in acres or hectares.</p>
+        <p><strong>Warns before you log a spray</strong> that would put a planned harvest inside its PHI: &ldquo;Lot G-01 (planned 2026-03-06) would be 3 days inside the PHI.&rdquo; It still records the spray &mdash; a diary must show what happened &mdash; but now you can move the harvest or the spray.</p>
+        <p><strong>Checks every harvest lot</strong> against every spray before it: PHI, label dose, number of sprays, spray interval, crop on the label, and the buyer's prohibited actives. Multi-pick crops get a lot per picking, and each is checked on its own date.</p>
+        <p><strong>Compares the lab's residue results</strong> with the MRL you enter for the destination market, and flags any residue of something that is not in your diary.</p>
+        <p><strong>Shares a report per lot</strong> as plain text &mdash; verdict, reasons, PHI table, every spray, residue table, signature lines &mdash; plus a sprays CSV and a residues CSV, through your phone's own share sheet.</p>
+
+        <h2>How the PHI check works</h2>
+        <ul>
+          <li>A spray on day <em>D</em> with a PHI of <em>n</em> days clears on <strong>D + n</strong>. Harvest on that day is allowed; a day earlier is a breach.</li>
+          <li>Each harvest lot is checked against every spray <strong>on or before</strong> its harvest day. A spray on the harvest day itself counts, since the diary does not say which came first.</li>
+          <li>The PHI is the one the spray was logged with. Changing the product list later never rewrites the diary.</li>
+          <li>Breaches make a lot <strong>NOT COMPLIANT</strong>; a missing registration number, operator or target, or a residue with no MRL entered, makes it <strong>CHECK</strong>.</li>
+        </ul>
+
+        <h2>Worked example</h2>
+        <p>2.5 acres of Thompson Seedless grapes, block B-3 East. The product names, actives and limits below are made up for the example; use your own labels.</p>
+        <ul>
+          <li><strong>Fungicide A</strong> (PHI 30 days, max 2 sprays, 10 days apart) on 5 and 20 January, 2&nbsp;ml/L &times; 400&nbsp;L = 800&nbsp;ml each. Clears 4 Feb and 19 Feb.</li>
+          <li><strong>Fungicide C</strong> (PHI 14 days, label max 500&nbsp;g/ha) on 10 February at 450&nbsp;g/ha. 2.5 acres = 1.0117&nbsp;ha, so <strong>455.271&nbsp;g</strong>. Clears 24 Feb.</li>
+          <li><strong>Insecticide B</strong> (PHI 7 days) on 2 March at 250&nbsp;ml/acre = 625&nbsp;ml. Clears <strong>9 March</strong> &mdash; the date every PHI on the block has run out.</li>
+          <li><strong>Lot G-01</strong>, planned 6 March: <strong>NOT COMPLIANT</strong>, Insecticide B is 3 days early. The spray form showed this warning before the 2 March spray was saved.</li>
+          <li><strong>Lot G-02</strong>, 12 March: every PHI clear; Active A not detected, Active B 0.008&nbsp;mg/kg against an MRL of 0.01, Active C1 0.02 against 0.05 &rarr; <strong>COMPLIANT</strong>.</li>
+        </ul>
+        <p>Part of the report the app produces for G-01:</p>
+<pre><code>RESULT: NOT COMPLIANT
+All PHIs clear from: 2026-03-09
+  - BREACH: 2026-03-02 Insecticide B: PHI 7 days → harvest
+    from 2026-03-09; 2026-03-06 is 3 days early
+----------------------------------------------------------
+SPRAYS UP TO 2026-03-06 (4)
+Date       Product               PHI  Safe from  PHI check
+2026-01-05 Fungicide A           30d  2026-02-04 OK
+2026-01-20 Fungicide A           30d  2026-02-19 OK
+2026-02-10 Fungicide C           14d  2026-02-24 OK
+2026-03-02 Insecticide B         7d   2026-03-09 3 d EARLY
+----------------------------------------------------------
+2026-02-10 · Fungicide C
+  Active: Active C1 + Active C2
+  Reg. no.: REG-C-003
+  Dose: 450 g/ha (label max 500) · total 455.271 g
+  Target: Powdery mildew
+  Operator: Ravi K</code></pre>
+
+        <h2>The rules it works with</h2>
+        <ul>
+          <li><strong>The product label</strong> &mdash; the waiting period (PHI), dose and crops. In India products are registered under the <strong>Insecticides Act, 1968</strong> and the <strong>Insecticides Rules, 1971</strong> (CIB&amp;RC); in the Philippines by the <strong>Fertilizer and Pesticide Authority</strong> under <strong>Presidential Decree No. 1144</strong>. The app records the registration number and checks your sprays against the label figures you enter. It holds no product database.</li>
+          <li><strong>GLOBALG.A.P. Integrated Farm Assurance</strong> and <strong>PhilGAP</strong> (Bureau of Plant Industry) expect a record of every plant protection product application. The app keeps the fields auditors ask for and flags missing ones; check your certification body's checklist for anything extra.</li>
+          <li><strong>MRLs</strong> &mdash; the EU's <strong>Regulation (EC) No 396/2005</strong>, <strong>Codex Alimentarius</strong> pesticide MRLs, India's <strong>Food Safety and Standards (Contaminants, Toxins and Residues) Regulations, 2011</strong>, or the importer's own limits. You enter the limit for each crop and market (<em>check the current list &mdash; limits change</em>); the app compares exactly.</li>
+          <li><strong>APEDA</strong> export residue monitoring and traceability (for example GrapeNet for grapes to the EU) &mdash; the app produces the per-lot spray record and residue table the exporter asks for.</li>
+        </ul>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer with Dart 3.12. Connect an Android phone, or start an emulator:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/spray-diary-mrl-compliance-log.git
+cd spray-diary-mrl-compliance-log
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # PHI, label checks, residues, report
+flutter analyze
+
+flutter build apk --release</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the phone. No account, no server, no sync, no analytics, and no network calls; the released Android app asks for no permissions. Share each lot report and the diary CSV &mdash; that is your record and your backup.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Warns before it's too late</h3><p>Shows which planned lot a spray would push inside its PHI, before you save it.</p></div>
+        <div class="feat"><h3>Every lot checked</h3><p>Each harvest or picking is checked against every spray up to its date.</p></div>
+        <div class="feat"><h3>Label limits</h3><p>Dose, number of sprays, spray interval and crop, against the figures from your label.</p></div>
+        <div class="feat"><h3>Buyer's banned list</h3><p>Actives the buyer does not accept, per block, matched without case or spacing.</p></div>
+        <div class="feat"><h3>Residues vs MRL</h3><p>Exact decimals: 0.01 against 0.01 is equal. Residues of unlogged actives are flagged.</p></div>
+        <div class="feat"><h3>Report and CSVs</h3><p>A plain-text lot report with signature lines, and spray and residue CSVs, through the share sheet.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It carries no product label data, no MRL list and no buyer's banned list &mdash; you enter each figure, and it cannot tell you if one is out of date. It does not predict residues: a cleared PHI is not a residue test. Spray counts and intervals are per product per block, not per active or resistance group. Registration and GAP numbers are recorded, never verified. No cloud sync or backup, no PDF or printing (share the report to a printer app). English only; Android only.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
